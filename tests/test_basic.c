@@ -136,6 +136,9 @@ int main(void) {
 
     /*testes do quick sort*/
     testaAlgoritmo ("quick", quickSort);
+
+    /*testes do heap sort*/
+    testaAlgoritmo("heap", heapSort);
     
     /* Verificação final dos testes */
     if (falhas > 0) {
