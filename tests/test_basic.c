@@ -1,4 +1,3 @@
-
 /* tests/test_basic.c */
 #include <stdio.h>
 #include <stdlib.h>
@@ -128,6 +127,16 @@ int main(void) {
     testaMetricas("insertion", "{5,1,4,2,8}", insertionSort, base, 5, 7, 4);
 
     testaMetricas("insertion", "ordenado", insertionSort, ordenado, 5, 4, 0);
+    
+    /*Testes do MErge Sort*/
+    testaAlgoritmo("merge", mergeSort);
+
+    testaMetricas("merge", "{5,1,4,2,8}", mergeSort, base, 5, 8, 12);
+    testaMetricas("merge", "ordenado", mergeSort, ordenado, 5, 7, 12);
+
+    /*testes do quick sort*/
+    testaAlgoritmo ("quick", quickSort);
+    
     /* Verificação final dos testes */
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
