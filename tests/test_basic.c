@@ -8,31 +8,33 @@ typedef void (*SortFn)(int[], int, Metricas *);
 static int falhas = 0;
 
 static int estaOrdenado(const int v[], int n) {
-    for (int i = 1; i < n; i++)
+    for (int i = 1; i < n; i++) {
         if (v[i - 1] > v[i]) return 0;
+    }
     return 1;
 }
 
 static long soma(const int v[], int n) {
     long s = 0;
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++) {
         s += v[i];
+    }
     return s;
 }
 
-/* Ordena uma cópia de 'orig' e confere:
-   (1) está ordenado e (2) não perdeu elementos */
+/* Ordena uma cópia e verifica se está ordenada e se não perdeu elementos */
 static void verifica(const char *alg, const char *caso, SortFn fn,
                      const int orig[], int n) {
     int *v = malloc((size_t)(n > 0 ? n : 1) * sizeof(int));
 
     if (v == NULL) {
-        fprintf(stderr, "falta de memória\n");
+        fprintf(stderr, "Falta de memória\n");
         exit(2);
     }
 
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++) {
         v[i] = orig[i];
+    }
 
     long antes = soma(v, n);
     Metricas m = {0, 0};
@@ -44,12 +46,46 @@ static void verifica(const char *alg, const char *caso, SortFn fn,
     printf("%-7s  %-10s %s\n",
            ok ? "PASSOU" : "FALHOU", alg, caso);
 
-    if (!ok)
+    if (!ok) {
         falhas++;
+    }
 
     free(v);
 }
 
+/* Testes com vetores grandes */
+static void testaGrandes(const char *nome, SortFn fn) {
+    int n = 10000;
+    int *g = malloc((size_t)n * sizeof(int));
+
+    if (g == NULL) {
+        fprintf(stderr, "Falta de memória\n");
+        exit(2);
+    }
+
+    /* Vetor aleatório com valores repetidos */
+    srand(1);
+    for (int i = 0; i < n; i++) {
+        g[i] = rand() % 5000;
+    }
+    verifica(nome, "grande aleat", fn, g, n);
+
+    /* Vetor em ordem crescente */
+    for (int i = 0; i < n; i++) {
+        g[i] = i;
+    }
+    verifica(nome, "grande ord", fn, g, n);
+
+    /* Vetor em ordem decrescente */
+    for (int i = 0; i < n; i++) {
+        g[i] = n - i;
+    }
+    verifica(nome, "grande inv", fn, g, n);
+
+    free(g);
+}
+
+/* Testes básicos de cada algoritmo */
 static void testaAlgoritmo(const char *nome, SortFn fn) {
     int aleatorio[]  = {5, 1, 4, 2, 8};
     int ordenado[]   = {1, 2, 3, 4, 5, 6};
@@ -66,6 +102,18 @@ static void testaAlgoritmo(const char *nome, SortFn fn) {
     verifica(nome, "negativos", fn, negativos, 5);
     verifica(nome, "n=1", fn, unico, 1);
     verifica(nome, "n=0", fn, vazio, 0);
+
+    /* Casos adicionais */
+    int dois_ord[] = {1, 2};
+    int dois_inv[] = {2, 1};
+    int iguais[]   = {7, 7, 7, 7};
+
+    verifica(nome, "n=2 ord", fn, dois_ord, 2);
+    verifica(nome, "n=2 inv", fn, dois_inv, 2);
+    verifica(nome, "iguais", fn, iguais, 4);
+
+    /* Testes com vetores de 10.000 elementos */
+    testaGrandes(nome, fn);
 }
 
 /* Confere as comparações e trocas/movimentações esperadas */
@@ -75,12 +123,13 @@ static void testaMetricas(const char *alg, const char *caso, SortFn fn,
     int *v = malloc((size_t)n * sizeof(int));
 
     if (v == NULL) {
-        fprintf(stderr, "falta de memória\n");
+        fprintf(stderr, "Falta de memória\n");
         exit(2);
     }
 
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++) {
         v[i] = orig[i];
+    }
 
     Metricas m = {0, 0};
 
@@ -104,7 +153,7 @@ int main(void) {
     int base[]     = {5, 1, 4, 2, 8};
     int ordenado[] = {1, 2, 3, 4, 5};
 
-    /* Testes do Bubble Sort */
+    /* Bubble Sort */
     testaAlgoritmo("bubble", bubbleSort);
 
     testaMetricas("bubble", "{5,1,4,2,8}",
@@ -113,7 +162,7 @@ int main(void) {
     testaMetricas("bubble", "ordenado",
                   bubbleSort, ordenado, 5, 4, 0);
 
-    /* Testes do Selection Sort */
+    /* Selection Sort */
     testaAlgoritmo("selection", selectionSort);
 
     testaMetricas("selection", "{5,1,4,2,8}",
@@ -121,26 +170,32 @@ int main(void) {
 
     testaMetricas("selection", "ordenado",
                   selectionSort, ordenado, 5, 10, 0);
-    /*Testes do Insertion Sort*/
+
+    /* Insertion Sort */
     testaAlgoritmo("insertion", insertionSort);
 
-    testaMetricas("insertion", "{5,1,4,2,8}", insertionSort, base, 5, 7, 4);
+    testaMetricas("insertion", "{5,1,4,2,8}",
+                  insertionSort, base, 5, 7, 4);
 
-    testaMetricas("insertion", "ordenado", insertionSort, ordenado, 5, 4, 0);
-    
-    /*Testes do MErge Sort*/
+    testaMetricas("insertion", "ordenado",
+                  insertionSort, ordenado, 5, 4, 0);
+
+    /* Merge Sort */
     testaAlgoritmo("merge", mergeSort);
 
-    testaMetricas("merge", "{5,1,4,2,8}", mergeSort, base, 5, 8, 12);
-    testaMetricas("merge", "ordenado", mergeSort, ordenado, 5, 7, 12);
+    testaMetricas("merge", "{5,1,4,2,8}",
+                  mergeSort, base, 5, 8, 12);
 
-    /*testes do quick sort*/
-    testaAlgoritmo ("quick", quickSort);
+    testaMetricas("merge", "ordenado",
+                  mergeSort, ordenado, 5, 7, 12);
 
-    /*testes do heap sort*/
+    /* Quick Sort */
+    testaAlgoritmo("quick", quickSort);
+
+    /* Heap Sort */
     testaAlgoritmo("heap", heapSort);
-    
-    /* Verificação final dos testes */
+
+    /* Resultado final */
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
         return 1;
