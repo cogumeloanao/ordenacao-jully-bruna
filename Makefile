@@ -1,3 +1,4 @@
+
 CC = gcc
 WARN = -Wall -Wextra -std=c11
 CFLAGS = $(WARN) -O2
@@ -18,16 +19,19 @@ TEST_TARGET = test_basic
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(TEST_TARGET): $(TEST_OBJS)
-    $(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^
+
+$(TEST_TARGET): $(TEST_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
 
 %.o: %.c
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 test: $(TEST_TARGET)
-    ./$(TEST_TARGET)
+	./$(TEST_TARGET)
+
 clean:
-    rm -f $(TARGET) $(TEST_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d)
+	rm -f $(TARGET) $(TEST_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d)
 
 .PHONY: all test clean
 
