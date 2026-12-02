@@ -18,6 +18,7 @@ TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
 BENCH_SRCS = src/bench.c $(ALG_SRCS)
 
 OBJS = $(SRCS:.c=.o)
+TEST_OBJS = $(TEST_SRCS:.c=.o)
 BENCH_OBJS = $(BENCH_SRCS:.c=.o)
 ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS) $(BENCH_OBJS))
 
