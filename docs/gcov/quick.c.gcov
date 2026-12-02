@@ -1,0 +1,66 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+        -:    3:/*
+        -:    4: * Particionamento de Hoare.
+        -:    5: * O pivô é escolhido pelo elemento do meio do trecho,
+        -:    6: * evitando utilizar sempre o primeiro ou o último elemento.
+        -:    7: */
+    30026:    8:static int particiona(int v[], int baixo, int alto, Metricas *m) {
+    30026:    9:    int pivo = v[baixo + (alto - baixo) / 2];
+        -:   10:
+    30026:   11:    int i = baixo;
+    30026:   12:    int j = alto;
+        -:   13:
+   124392:   14:    while (i <= j) {
+        -:   15:
+        -:   16:        // Procura um elemento maior ou igual ao pivô.
+   225787:   17:        while (v[i] < pivo) {
+   161447:   18:            m->comparacoes++;
+   161447:   19:            i++;
+        -:   20:        }
+    64340:   21:        m->comparacoes++;
+        -:   22:
+        -:   23:        // Procura um elemento menor ou igual ao pivô.
+   239214:   24:        while (v[j] > pivo) {
+   174874:   25:            m->comparacoes++;
+   174874:   26:            j--;
+        -:   27:        }
+    64340:   28:        m->comparacoes++;
+        -:   29:
+    64340:   30:        if (i <= j) {
+        -:   31:            // Troca os elementos encontrados.
+    62324:   32:            int temp = v[i];
+    62324:   33:            v[i] = v[j];
+    62324:   34:            v[j] = temp;
+        -:   35:
+    62324:   36:            m->trocas++;
+        -:   37:
+    62324:   38:            i++;
+    62324:   39:            j--;
+        -:   40:        }
+        -:   41:    }
+        -:   42:
+    30026:   43:    return i;
+        -:   44:}
+        -:   45:
+        -:   46:/* Função recursiva de ordenação */
+    60063:   47:static void ordena(int v[], int baixo, int alto, Metricas *m) {
+    60063:   48:    if (baixo >= alto) {
+    30037:   49:        return;
+        -:   50:    }
+        -:   51:
+    30026:   52:    int p = particiona(v, baixo, alto, m);
+        -:   53:
+    30026:   54:    ordena(v, baixo, p - 1, m);
+    30026:   55:    ordena(v, p, alto, m);
+        -:   56:}
+        -:   57:
+        -:   58:/* Função pública */
+       13:   59:void quickSort(int v[], int n, Metricas *m) {
+       13:   60:    if (n < 2) {
+        2:   61:        return;
+        -:   62:    }
+        -:   63:
+       11:   64:    ordena(v, 0, n - 1, m);
+        -:   65:}

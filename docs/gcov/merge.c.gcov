@@ -1,0 +1,84 @@
+        -:    0:Source:src/avancados/merge.c
+        -:    1:#include <stdio.h>
+        -:    2:#include <stdlib.h>
+        -:    3:#include "../algoritmos.h"
+        -:    4:
+        -:    5:/* Intercala duas metades já ordenadas */
+    30034:    6:static void intercala(int v[], int aux[], int esq, int meio,
+        -:    7:                      int dir, Metricas *m) {
+        -:    8:
+    30034:    9:    int i = esq;
+    30034:   10:    int j = meio + 1;
+    30034:   11:    int k = esq;
+        -:   12:
+        -:   13:    /* Compara os elementos das duas metades */
+   284116:   14:    while (i <= meio && j <= dir) {
+        -:   15:
+   254082:   16:        m->comparacoes++;
+        -:   17:
+   254082:   18:        if (v[i] <= v[j]) {
+   130369:   19:            aux[k] = v[i];
+   130369:   20:            i++;
+        -:   21:        } else {
+   123713:   22:            aux[k] = v[j];
+   123713:   23:            j++;
+        -:   24:        }
+        -:   25:
+   254082:   26:        k++;
+        -:   27:    }
+        -:   28:
+        -:   29:    /* Copia os elementos restantes da metade esquerda */
+   106752:   30:    while (i <= meio) {
+    76718:   31:        aux[k] = v[i];
+    76718:   32:        i++;
+    76718:   33:        k++;
+        -:   34:    }
+        -:   35:
+        -:   36:    /* Copia os elementos restantes da metade direita */
+   100194:   37:    while (j <= dir) {
+    70160:   38:        aux[k] = v[j];
+    70160:   39:        j++;
+    70160:   40:        k++;
+        -:   41:    }
+        -:   42:
+        -:   43:    /* Copia os elementos de volta para o vetor original */
+   430994:   44:    for (int x = esq; x <= dir; x++) {
+   400960:   45:        v[x] = aux[x];
+   400960:   46:        m->trocas++;  /* Aqui representa movimentações */
+        -:   47:    }
+    30034:   48:}
+        -:   49:
+        -:   50:/* Função recursiva */
+    60081:   51:static void ordena(int v[], int aux[], int esq, int dir,
+        -:   52:                   Metricas *m) {
+        -:   53:
+    60081:   54:    if (esq >= dir) {
+    30047:   55:        return;
+        -:   56:    }
+        -:   57:
+    30034:   58:    int meio = esq + (dir - esq) / 2;
+        -:   59:
+    30034:   60:    ordena(v, aux, esq, meio, m);
+    30034:   61:    ordena(v, aux, meio + 1, dir, m);
+        -:   62:
+    30034:   63:    intercala(v, aux, esq, meio, dir, m);
+        -:   64:}
+        -:   65:
+        -:   66:/* Função pública */
+       15:   67:void mergeSort(int v[], int n, Metricas *m) {
+        -:   68:
+       15:   69:    if (n < 2) {
+        2:   70:        return;
+        -:   71:    }
+        -:   72:
+       13:   73:    int *aux = malloc((size_t)n * sizeof(int));
+        -:   74:
+       13:   75:    if (aux == NULL) {
+    #####:   76:        perror("Erro ao alocar memória para Merge Sort");
+    #####:   77:        return;
+        -:   78:    }
+        -:   79:
+       13:   80:    ordena(v, aux, 0, n - 1, m);
+        -:   81:
+       13:   82:    free(aux);
+        -:   83:}
