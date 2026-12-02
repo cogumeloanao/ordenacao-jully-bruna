@@ -1,13 +1,9 @@
 Flat profile:
 
 Each sample counts as 0.01 seconds.
- no time accumulated
-
   %   cumulative   self              self     total           
- time   seconds   seconds    calls  Ts/call  Ts/call  name    
-  0.00      0.00     0.00    49999     0.00     0.00  intercala
-  0.00      0.00     0.00        1     0.00     0.00  mergeSort
-  0.00      0.00     0.00        1     0.00     0.00  ordena
+ time   seconds   seconds    calls   s/call   s/call  name    
+100.00      6.44     6.44        1     6.44     6.44  bubbleSort
 
  %         the percentage of the total running time of the
 time       program used by this function.
@@ -45,21 +41,15 @@ notice and this notice are preserved.
 		     Call graph (explanation follows)
 
 
-granularity: each sample hit covers 4 byte(s) no time propagated
+granularity: each sample hit covers 4 byte(s) for 0.16% of 6.44 seconds
 
 index % time    self  children    called     name
-                0.00    0.00   49999/49999       ordena [3]
-[1]      0.0    0.00    0.00   49999         intercala [1]
+                6.44    0.00       1/1           main [2]
+[1]    100.0    6.44    0.00       1         bubbleSort [1]
 -----------------------------------------------
-                0.00    0.00       1/1           main [13]
-[2]      0.0    0.00    0.00       1         mergeSort [2]
-                0.00    0.00       1/1           ordena [3]
------------------------------------------------
-                               99998             ordena [3]
-                0.00    0.00       1/1           mergeSort [2]
-[3]      0.0    0.00    0.00       1+99998   ordena [3]
-                0.00    0.00   49999/49999       intercala [1]
-                               99998             ordena [3]
+                                                 <spontaneous>
+[2]    100.0    0.00    6.44                 main [2]
+                6.44    0.00       1/1           bubbleSort [1]
 -----------------------------------------------
 
  This table describes the call tree of the program, and was sorted by
@@ -152,4 +142,4 @@ notice and this notice are preserved.
 
 Index by function name
 
-   [1] intercala (merge.c)     [2] mergeSort               [3] ordena (merge.c)
+   [1] bubbleSort
