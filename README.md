@@ -28,7 +28,7 @@ make cppcheck
 
 - [Análise experimental](docs/analise.md) · [Cobertura](docs/cobertura.md)
 - [Profiling](docs/perfil.md) · [cppcheck](docs/cppcheck.md)
-- Vídeo: <link do YouTube>
+- Vídeo: https://www.youtube.com/watch?v=aFYeVe_n4u4
 
 ## Warnings
 

@@ -3,7 +3,7 @@ Flat profile:
 Each sample counts as 0.01 seconds.
   %   cumulative   self              self     total           
  time   seconds   seconds    calls   s/call   s/call  name    
-100.00      6.44     6.44        1     6.44     6.44  bubbleSort
+100.00      6.63     6.63        1     6.63     6.63  bubbleSort
 
  %         the percentage of the total running time of the
 time       program used by this function.
@@ -41,15 +41,15 @@ notice and this notice are preserved.
 		     Call graph (explanation follows)
 
 
-granularity: each sample hit covers 4 byte(s) for 0.16% of 6.44 seconds
+granularity: each sample hit covers 4 byte(s) for 0.15% of 6.63 seconds
 
 index % time    self  children    called     name
-                6.44    0.00       1/1           main [2]
-[1]    100.0    6.44    0.00       1         bubbleSort [1]
+                6.63    0.00       1/1           main [2]
+[1]    100.0    6.63    0.00       1         bubbleSort [1]
 -----------------------------------------------
                                                  <spontaneous>
-[2]    100.0    0.00    6.44                 main [2]
-                6.44    0.00       1/1           bubbleSort [1]
+[2]    100.0    0.00    6.63                 main [2]
+                6.63    0.00       1/1           bubbleSort [1]
 -----------------------------------------------
 
  This table describes the call tree of the program, and was sorted by
